@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio | Luis Fernando</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    body { transition: background 0.5s, color 0.5s; overflow-x: hidden; }
+    .stars { position: absolute; width: 100%; height: 100%; top: 0; left: 0; overflow: hidden; z-index: 0; }
+    .star { position: absolute; width: 2px; height: 2px; background: white; animation: moveStars 10s linear infinite; opacity: 0.8; }
+    @keyframes moveStars { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(100vh) scale(0); } }
+    .binary { position: absolute; color: rgba(0,255,0,0.15); font-family: monospace; animation: fall 10s linear infinite; }
+    @keyframes fall { from { transform: translateY(-100%); } to { transform: translateY(100vh); } }
+    /* Menu lateral */
+    #sideMenu { position: fixed; top: 0; left: -250px; width: 250px; height: 100%; background: rgba(0,0,0,0.95); backdrop-filter: blur(8px); z-index: 60; transition: 0.4s; padding-top: 4rem; }
+    #sideMenu a { display: block; padding: 1rem 2rem; color: white; font-weight: bold; transition: 0.3s; }
+    #sideMenu a:hover { background: rgba(255,255,255,0.1); }
+    #sideMenu.show { left: 0; }
+    #menuBtn { cursor: pointer; transition: 0.3s; }
+    #menuBtn.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    #menuBtn.open span:nth-child(2) { opacity: 0; }
+    #menuBtn.open span:nth-child(3) { transform: rotate(-45deg) translate(6px,-6px); }
+    #menuBtn span { display: block; width: 25px; height: 3px; margin: 5px; background: white; transition: 0.3s; border-radius: 2px; }
+    section { padding-top: 4rem; padding-bottom: 4rem; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-slate-900 to-indigo-950 text-white transition duration-700">
+
+  <nav class="fixed top-0 w-full flex justify-between items-center px-6 py-4 bg-black/30 backdrop-blur-md z-50">
+    <h1 class="text-2xl font-bold text-indigo-400">Luis Fernando</h1>
+    <div id="menuBtn" class="md:hidden">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="hidden md:flex gap-6 text-lg">
+      <li><a href="#sobre" class="hover:text-indigo-400">Sobre</a></li>
+      <li><a href="#projetos" class="hover:text-indigo-400">Projetos</a></li>
+      <li><a href="#habilidades" class="hover:text-indigo-400">Habilidades</a></li>
+      <li><a href="#contato" class="hover:text-indigo-400">Contato</a></li>
+    </ul>
+  </nav>
+
+  <div id="sideMenu">
+    <a href="#sobre">Sobre</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#contato">Contato</a>
+  </div>
+
+  <section id="inicio" class="min-h-screen flex flex-col justify-center items-center text-center relative">
+    <div class="stars">
+      <div class="star" style="left:10%;animation-delay:1s"></div>
+      <div class="star" style="left:50%;animation-delay:3s"></div>
+      <div class="star" style="left:80%;animation-delay:2s"></div>
+    </div>
+    <h2 class="text-5xl font-bold text-indigo-400 mb-2" data-aos="zoom-in">Olá, eu sou Luis Fernando</h2>
+    <p class="text-xl mb-2" data-aos="fade-up">Desenvolvedor de Sistemas Full Stack</p>
+  </section>
+
+  <section id="sobre" class="min-h-screen flex flex-col justify-center items-center bg-gradient-to-b from-indigo-950 to-purple-900 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 flex justify-center items-center">
+      <div class="flex space-x-4">
+        <span class="text-6xl animate-pulse">&larr;</span>
+        <span class="text-6xl animate-pulse">&rarr;</span>
+      </div>
+    </div>
+    <div class="z-10 max-w-2xl text-center" data-aos="fade-up">
+      <img src="image.png" alt="Foto de perfil" class="w-36 h-36 rounded-full mx-auto mb-4 shadow-lg border-4 border-indigo-500 object-cover"/>
+      <h3 class="text-3xl font-bold mb-2 text-indigo-300">Sobre Mim</h3>
+      <p class="text-lg text-gray-200">
+        Me chamo Luiz Fernando sou desenvolvedor de sistemas, gosto de desenvolver aplicações mobile, aplicações web e nos horários vagos crio automações de tarefas desde chatbots até processos repetitivos em empresas no dia a dia.
+      </p>
+    </div>
+  </section>
+
+  <section id="projetos" class="min-h-screen bg-black relative overflow-hidden flex flex-col justify-center items-center">
+    <div class="absolute inset-0">
+      <span class="binary" style="left:10%;animation-delay:1s">0101010101</span>
+      <span class="binary" style="left:30%;animation-delay:2s">1100101010</span>
+      <span class="binary" style="left:60%;animation-delay:3s">1010100110</span>
+      <span class="binary" style="left:80%;animation-delay:4s">0110010101</span>
+    </div>
+    <div class="z-10 text-center" data-aos="fade-up">
+      <h3 class="text-3xl font-bold text-indigo-400 mb-6">Projetos</h3>
+      <div class="grid md:grid-cols-2 gap-4 px-6 max-w-4xl">
+        <a href="https://github.com/LeguoTv/LAN-Manager.git" target="_blank" class="p-4 bg-indigo-900/40 rounded-xl hover:scale-105 transition transform">LAN Manager</a>
+        <a href="https://github.com/Daraccota/SoftwareLegislativo.git" target="_blank" class="p-4 bg-indigo-900/40 rounded-xl hover:scale-105 transition transform">Software Legislativo</a>
+        <a href="https://github.com/Daraccota/Abrigo.git" target="_blank" class="p-4 bg-indigo-900/40 rounded-xl hover:scale-105 transition transform">Abrigo</a>
+        <a href="https://github.com/LeguoTv/LoginRegistro.git" target="_blank" class="p-4 bg-indigo-900/40 rounded-xl hover:scale-105 transition transform">Login e Registro</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades" class="min-h-screen bg-gradient-to-b from-purple-900 to-indigo-950 flex flex-col justify-center items-center text-center">
+    <h3 class="text-3xl font-bold text-indigo-300 mb-6" data-aos="fade-up">Habilidades</h3>
+    <div class="flex flex-wrap justify-center gap-3 max-w-xl" data-aos="zoom-in">
+      <span class="px-3 py-1 bg-indigo-800 rounded-full">PHP</span>
+      <span class="px-3 py-1 bg-indigo-800 rounded-full">MySQL</span>
+      <span class="px-3 py-1 bg-indigo-800 rounded-full">HTML</span>
+      <span class="px-3 py-1 bg-indigo-800 rounded-full">CSS</span>
+      <span class="px-3 py-1 bg-indigo-800 rounded-full">Kotlin</span>
+      <span class="px-3 py-1 bg-indigo-800 rounded-full">Python</span>
+    </div>
+  </section>
+
+  <section id="contato" class="min-h-screen bg-gradient-to-b from-indigo-950 to-black flex flex-col justify-center items-center text-center">
+    <h3 class="text-3xl font-bold text-indigo-300 mb-4" data-aos="fade-up">Contato</h3>
+    <p class="mb-2">Entre em contato comigo:</p>
+    <div class="space-y-1" data-aos="fade-up">
+      <a href="mailto:luisfernandobmx1@gmail.com" class="block text-indigo-400 hover:text-white">luisfernandobmx1@gmail.com</a>
+      <a href="https://www.linkedin.com/in/luis-fernando-2a368a37a" target="_blank" class="block text-indigo-400 hover:text-white">LinkedIn</a>
+      <a href="https://github.com/LeguoTv" target="_blank" class="block text-indigo-400 hover:text-white">GitHub</a>
+      <a href="https://www.instagram.com/luisfernandofilhodedeus" target="_blank" class="block text-indigo-400 hover:text-white">Instagram</a>
+    </div>
+  </section>
+
+  <script>
+    AOS.init();
+    const menuBtn = document.getElementById('menuBtn');
+    const sideMenu = document.getElementById('sideMenu');
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('open');
+      sideMenu.classList.toggle('show');
+    });
+    // Fechar menu ao clicar em link
+    sideMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        sideMenu.classList.remove('show');
+        menuBtn.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
